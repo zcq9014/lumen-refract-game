@@ -1,0 +1,18 @@
+{
+  "name": "折光 LUMEN",
+  "short_name": "折光",
+  "description": "旋转导体，让能量接通整块晶格。每日烧脑谜题与无尽闯关。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07100e",
+  "theme_color": "#07100e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

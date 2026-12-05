@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08110f" />
+    <meta
+      name="description"
+      content="折光 LUMEN：旋转导体，让能量接通整块晶格。每日烧脑谜题与无尽闯关。"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>折光 LUMEN · 烧脑回路</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css?v=20261205-3" />
+  </head>
+  <body>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <main class="app-shell" id="app">
+      <header class="topbar">
+        <button class="brand" id="homeButton" type="button" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span>
+            <strong>折光</strong>
+            <small>LUMEN</small>
+          </span>
+        </button>
+
+        <div class="topbar-stats" aria-live="polite">
+          <div class="top-stat">
+            <span>关卡</span>
+            <strong id="levelValue">01</strong>
+          </div>
+          <div class="top-stat top-stat-score">
+            <span>得分</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="combo-pill" id="comboPill">
+            <span>连续高效</span>
+            <strong id="comboValue">×1</strong>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button" id="soundButton" type="button" aria-label="关闭声音" title="声音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+              <path class="sound-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+            </svg>
+          </button>
+          <button class="icon-button" id="helpButton" type="button" aria-label="玩法说明" title="玩法">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.7 9a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1.2 1-1.2 2.2M12 17h.01" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="game-layout" id="gameLayout">
+        <div class="board-column">
+          <div class="stage-heading">
+            <div>
+              <p class="eyebrow" id="modeLabel">无尽模式</p>
+              <h1 id="stageTitle">接通所有晶体</h1>
+            </div>
+            <div class="time-block">
+              <span>用时</span>
+              <strong id="timeValue">00:00</strong>
+            </div>
+          </div>
+
+          <div class="board-frame">
+            <div class="board-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div
+              class="game-board"
+              id="gameBoard"
+              role="grid"
+              aria-label="折光谜题棋盘"
+            ></div>
+            <div class="scan-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="board-footer">
+            <div class="meter-wrap">
+              <div class="meter-copy">
+                <span>能量覆盖率</span>
+                <strong id="coverageValue">0%</strong>
+              </div>
+              <div class="meter" aria-hidden="true"><i id="coverageBar"></i></div>
+            </div>
+            <div class="move-copy">
+              <span>旋转</span>
+              <strong><b id="movesValue">0</b> / 目标 <b id="parValue">0</b></strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-panel">
+          <div class="mission-card">
+            <p class="eyebrow">本局目标</p>
+            <h2>让每一枚节点<br />亮起。</h2>
+            <p>点击任意导体旋转方向。所有节点的端口必须彼此对接，能量才能从中央核心扩散出去。</p>
+            <div class="mini-rule">
+              <span class="mini-tile" aria-hidden="true"><i></i><i></i></span>
+              <span>点击 <b>90°</b><br />旋转</span>
+              <span class="rule-arrow" aria-hidden="true">→</span>
+              <span class="mini-tile mini-tile-lit" aria-hidden="true"><i></i><i></i></span>
+              <span>接通<br /><b>全部</b></span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="tool-button" id="hintButton" type="button">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 18h6M10 21h4M8.4 14.8A7 7 0 1 1 15.6 14.8C14.6 15.5 14 16.1 14 17h-4c0-.9-.6-1.5-1.6-2.2Z" />
+                </svg>
+              </span>
+              <span><strong>灵感提示</strong><small id="hintCount">剩余 3 次</small></span>
+            </button>
+            <button class="tool-button" id="resetButton" type="button">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4.5 9A8 8 0 1 1 5 15M4.5 9V4M4.5 9H9.5" />
+                </svg>
+              </span>
+              <span><strong>重排本局</strong><small>重新打乱方向</small></span>
+            </button>
+          </div>
+
+          <div class="intel-card">
+            <div class="intel-head">
+              <span>本轮情报</span>
+              <span class="live-dot">LIVE</span>
+            </div>
+            <dl>
+              <div><dt>最优旋转</dt><dd id="optimalValue">—</dd></div>
+              <div><dt>三星条件</dt><dd id="starCondition">—</dd></div>
+              <div><dt>今日连胜</dt><dd id="dailyStreak">0 天</dd></div>
+            </dl>
+          </div>
+
+          <div class="tip-line">
+            <span aria-hidden="true">TIP</span>
+            <p id="tipText">先找到中央亮点，顺着导体的端口向外推演。</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <section class="overlay is-open" id="startOverlay" aria-labelledby="startTitle">
+      <div class="start-card">
+        <div class="start-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="start-core">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <p class="eyebrow">原创烧脑回路 · 每日更新</p>
+        <h2 id="startTitle"><span>折光</span><em>把光，接回来。</em></h2>
+        <p class="start-copy">
+          旋转碎片，让能量从核心贯穿整块晶格。没有时间压迫，只有越来越精妙的通路。
+        </p>
+        <div class="start-rules">
+          <span><b>01</b> 点击旋转</span>
+          <span><b>02</b> 接通端口</span>
+          <span><b>03</b> 点亮全盘</span>
+        </div>
+        <div class="start-actions">
+          <button class="primary-button" id="startButton" type="button">
+            <span>进入光域</span><i aria-hidden="true">→</i>
+          </button>
+          <button class="secondary-button" id="dailyButton" type="button">
+            <span class="daily-icon" aria-hidden="true">◇</span>
+            <span><strong>今日挑战</strong><small>每天只此一局</small></span>
+          </button>
+        </div>
+        <p class="start-foot">
+          <span>已有最高关卡 <b id="maxLevelValue">1</b></span>
+          <span class="start-foot-dot"></span>
+          <span>无需登录 · 本地存档</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="overlay" id="helpOverlay" aria-labelledby="helpTitle" role="dialog" aria-modal="true">
+      <div class="modal-card help-card">
+        <button class="close-button" data-close="helpOverlay" type="button" aria-label="关闭">×</button>
+        <p class="eyebrow">游戏规则</p>
+        <h2 id="helpTitle">让端口彼此相接</h2>
+        <div class="rule-list">
+          <div><span>1</span><p><b>旋转导体</b>点击任意格，让它顺时针旋转 90°。</p></div>
+          <div><span>2</span><p><b>接通核心</b>从发亮的中央节点开始，端口相接才会传导能量。</p></div>
+          <div><span>3</span><p><b>点亮全盘</b>每一枚节点亮起即过关。旋转越少，得分越高。</p></div>
+        </div>
+        <div class="star-explain">
+          <div><span>★★★</span><p><b>精确</b><br />接近最优解</p></div>
+          <div><span>★★☆</span><p><b>稳妥</b><br />少量多余旋转</p></div>
+          <div><span>★☆☆</span><p><b>通关</b><br />完成即可</p></div>
+        </div>
+        <button class="primary-button modal-action" data-close="helpOverlay" type="button">明白了</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="winOverlay" aria-labelledby="winTitle" role="dialog" aria-modal="true">
+      <div class="modal-card win-card">
+        <div class="win-burst" aria-hidden="true"></div>
+        <p class="eyebrow" id="winEyebrow">回路闭合</p>
+        <h2 id="winTitle">全盘点亮。</h2>
+        <div class="stars" id="winStars" aria-label="本局星级">
+          <span>★</span><span>★</span><span>★</span>
+        </div>
+        <div class="win-score">
+          <span>本局得分</span>
+          <strong id="winScore">0</strong>
+        </div>
+        <div class="win-metrics">
+          <div><span>用时</span><b id="winTime">00:00</b></div>
+          <div><span>旋转</span><b id="winMoves">0</b></div>
+          <div><span>最优</span><b id="winPar">0</b></div>
+        </div>
+        <p class="win-note" id="winNote">漂亮的通路。下一块晶格已经准备好了。</p>
+        <div class="win-actions">
+          <button class="primary-button" id="nextButton" type="button">
+            <span>下一局</span><i aria-hidden="true">→</i>
+          </button>
+          <button class="secondary-button compact-button" id="shareButton" type="button">
+            <span>复制战绩</span>
+          </button>
+        </div>
+        <button class="text-button" id="backHomeButton" type="button">返回首页</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./game.js?v=20261205-4"></script>
+  </body>
+</html>
